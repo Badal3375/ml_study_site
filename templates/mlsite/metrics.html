@@ -1,0 +1,53 @@
+{% extends "mlsite/base.html" %}
+{% block title %}Evaluation Metrics — ML Study Hub{% endblock %}
+{% block extra_css %}
+<style>
+.page-header { padding: 4rem 2rem 3rem; border-bottom: 1px solid var(--border); background: var(--bg2); }
+.page-header .container { max-width: 1280px; margin: 0 auto; }
+.page-header h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.5rem; }
+.page-header h1 span { color: var(--accent3); }
+.page-header p { color: var(--text-dim); font-size: 1rem; }
+.metrics-section { padding: 3rem 2rem; max-width: 1280px; margin: 0 auto; }
+.cat-title { font-size: 0.75rem; font-family: var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+.metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; text-decoration: none; color: inherit; transition: all 0.25s; display: block; }
+.metric-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+.metric-header { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+.metric-icon-wrap { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+.metric-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+.metric-desc { font-size: 0.83rem; color: var(--text-dim); line-height: 1.65; margin-bottom: 0.85rem; }
+.metric-pitfall { font-size: 0.78rem; color: #f59e0b; background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.15); border-radius: 6px; padding: 0.5rem 0.75rem; margin-top: 0.75rem; line-height: 1.5; }
+.metric-pitfall strong { display: block; margin-bottom: 0.2rem; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>Evaluation <span>Metrics</span></h1>
+        <p>{{ metrics|length }} metrics covering classification, regression, and statistical evaluation</p>
+    </div>
+</div>
+<div class="metrics-section">
+    {% for cat, mlist in metric_categories.items %}
+    <div class="cat-title">⬡ {{ cat }} Metrics</div>
+    <div class="metric-grid">
+        {% for m in mlist %}
+        <a href="/metrics/{{ m.id }}/" class="metric-card" style="border-top: 3px solid {{ m.color }};">
+            <div class="metric-header">
+                <div class="metric-icon-wrap" style="background: {{ m.color }}18; border: 1px solid {{ m.color }}33;">{{ m.icon }}</div>
+                <div>
+                    <div class="metric-name">{{ m.name }}</div>
+                    {% if m.category == "Classification" %}<span class="tag tag-classification" style="font-size:0.65rem;">{{ m.category }}</span>
+                    {% elif m.category == "Regression" %}<span class="tag tag-regression" style="font-size:0.65rem;">{{ m.category }}</span>
+                    {% elif m.category == "Statistical" %}<span class="tag tag-statistical" style="font-size:0.65rem;">{{ m.category }}</span>{% endif %}
+                </div>
+            </div>
+            <div class="formula-box" style="font-size:0.78rem; border-left-color: {{ m.color }};">{{ m.formula }}</div>
+            <div class="metric-desc">{{ m.description }}</div>
+            <div class="metric-pitfall"><strong>⚠ Watch Out</strong>{{ m.pitfall }}</div>
+        </a>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

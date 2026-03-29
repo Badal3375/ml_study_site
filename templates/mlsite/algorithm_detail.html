@@ -1,0 +1,99 @@
+{% extends "mlsite/base.html" %}
+{% block title %}{{ algo.name }} — ML Study Hub{% endblock %}
+{% block extra_css %}
+<style>
+.breadcrumb { padding: 1.5rem 2rem 0; max-width: 1280px; margin: 0 auto; font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); }
+.breadcrumb a { color: var(--text-dim); text-decoration: none; } .breadcrumb a:hover { color: var(--accent); }
+.detail-layout { max-width: 1280px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 320px; gap: 2rem; }
+@media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; } }
+.detail-main {}
+.detail-hero { margin-bottom: 2rem; }
+.detail-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+.detail-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.5rem; }
+.detail-tagline { font-size: 1.05rem; color: var(--text-dim); margin-bottom: 1rem; }
+.detail-desc { font-size: 0.97rem; color: var(--text-dim); line-height: 1.8; margin-bottom: 2rem; }
+.detail-section { margin-bottom: 2rem; }
+.detail-section h3 { font-size: 0.75rem; font-family: var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pros-list, .cons-list { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+.pros-list { border-top: 3px solid var(--green); }
+.cons-list { border-top: 3px solid var(--red); }
+.pros-list h4 { color: var(--green); font-size: 0.8rem; font-family: var(--mono); margin-bottom: 0.75rem; }
+.cons-list h4 { color: var(--red); font-size: 0.8rem; font-family: var(--mono); margin-bottom: 0.75rem; }
+.pros-list li, .cons-list li { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.4rem; list-style: none; padding-left: 1.2rem; position: relative; line-height: 1.5; }
+.pros-list li::before { content: '+'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+.cons-list li::before { content: '−'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+.uses-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.use-chip { padding: 0.4rem 0.9rem; border-radius: 6px; background: var(--bg3); border: 1px solid var(--border); color: var(--text-dim); font-size: 0.82rem; font-family: var(--mono); }
+.sidebar {}
+.sidebar-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+.sidebar-card h4 { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+.sidebar-card .complexity { font-family: var(--mono); font-size: 0.9rem; color: var(--accent); }
+.algo-list-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.6rem; border-radius: 6px; text-decoration: none; color: var(--text-dim); font-size: 0.83rem; transition: all 0.15s; margin-bottom: 0.2rem; }
+.algo-list-item:hover, .algo-list-item.current { background: rgba(0,229,255,0.07); color: var(--accent); }
+.algo-list-item .ic { font-size: 1rem; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Home</a> / <a href="/algorithms/">Algorithms</a> / {{ algo.name }}
+</div>
+<div class="detail-layout">
+    <div class="detail-main fade-up">
+        <div class="detail-hero">
+            <span class="detail-icon">{{ algo.icon }}</span>
+            <h1 class="detail-title">{{ algo.name }}</h1>
+            <p class="detail-tagline">{{ algo.tagline }}</p>
+            {% if algo.category == "Supervised" %}<span class="tag tag-supervised">{{ algo.category }}</span>
+            {% elif algo.category == "Ensemble" %}<span class="tag tag-ensemble">{{ algo.category }}</span>
+            {% elif algo.category == "Unsupervised" %}<span class="tag tag-unsupervised">{{ algo.category }}</span>
+            {% elif algo.category == "Deep Learning" %}<span class="tag tag-deep">Deep Learning</span>{% endif %}
+        </div>
+        <div class="detail-section">
+            <h3>Overview</h3>
+            <p class="detail-desc">{{ algo.description }}</p>
+        </div>
+        <div class="detail-section">
+            <h3>Formula / Key Equation</h3>
+            <div class="formula-box">{{ algo.formula }}</div>
+        </div>
+        <div class="detail-section">
+            <h3>Advantages & Disadvantages</h3>
+            <div class="pros-cons">
+                <div class="pros-list">
+                    <h4>✓ Pros</h4>
+                    <ul>{% for p in algo.pros %}<li>{{ p }}</li>{% endfor %}</ul>
+                </div>
+                <div class="cons-list">
+                    <h4>✗ Cons</h4>
+                    <ul>{% for c in algo.cons %}<li>{{ c }}</li>{% endfor %}</ul>
+                </div>
+            </div>
+        </div>
+        <div class="detail-section">
+            <h3>Real-World Use Cases</h3>
+            <div class="uses-grid">
+                {% for uc in algo.use_cases %}<span class="use-chip">{{ uc }}</span>{% endfor %}
+            </div>
+        </div>
+        <div class="detail-section">
+            <h3>Time Complexity</h3>
+            <div class="formula-box">{{ algo.complexity }}</div>
+        </div>
+    </div>
+    <div class="sidebar">
+        <div class="sidebar-card">
+            <h4>Complexity</h4>
+            <div class="complexity">{{ algo.complexity }}</div>
+        </div>
+        <div class="sidebar-card">
+            <h4>All Algorithms</h4>
+            {% for a in algorithms %}
+            <a href="/algorithms/{{ a.id }}/" class="algo-list-item {% if a.id == algo.id %}current{% endif %}">
+                <span class="ic">{{ a.icon }}</span> {{ a.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

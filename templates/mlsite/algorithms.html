@@ -1,0 +1,94 @@
+{% extends "mlsite/base.html" %}
+{% block title %}ML Algorithms — ML Study Hub{% endblock %}
+{% block extra_css %}
+<style>
+.page-header { padding: 4rem 2rem 3rem; border-bottom: 1px solid var(--border); background: var(--bg2); }
+.page-header .container { max-width: 1280px; margin: 0 auto; }
+.page-header h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.5rem; }
+.page-header h1 span { color: var(--accent); }
+.page-header p { color: var(--text-dim); font-size: 1rem; }
+.categories-nav {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    max-width: 1280px; margin: 0 auto;
+}
+.cat-btn {
+    padding: 0.45rem 1rem; border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--text-dim);
+    font-family: var(--sans); font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+}
+.cat-btn:hover, .cat-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.07); }
+.algo-section { padding: 3rem 2rem; }
+.algo-section-inner { max-width: 1280px; margin: 0 auto; }
+.cat-title {
+    font-size: 0.75rem; font-family: var(--mono);
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+}
+.algo-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem; margin-bottom: 3rem;
+}
+.algo-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.75rem;
+    text-decoration: none; color: inherit;
+    transition: all 0.25s; display: block;
+}
+.algo-card:hover { border-color: rgba(0,229,255,0.3); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+.algo-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+.algo-icon { font-size: 2.2rem; }
+.algo-complexity { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); text-align: right; }
+.algo-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.algo-tagline { font-size: 0.83rem; color: var(--text-dim); margin-bottom: 1rem; line-height: 1.5; }
+.algo-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.65; margin-bottom: 1rem; }
+.uses { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.use-tag {
+    padding: 0.2rem 0.55rem; border-radius: 4px;
+    font-size: 0.7rem; background: var(--bg3);
+    border: 1px solid var(--border); color: var(--text-dim);
+    font-family: var(--mono);
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>ML <span>Algorithms</span></h1>
+        <p>{{ algorithms|length }} algorithms across supervised, unsupervised, ensemble, and deep learning categories</p>
+    </div>
+</div>
+<div class="algo-section">
+    <div class="algo-section-inner">
+        {% for cat, algos in categories.items %}
+        <div class="cat-title">
+            {% if cat == "Supervised" %}⬡ Supervised Learning
+            {% elif cat == "Ensemble" %}⬡ Ensemble Methods
+            {% elif cat == "Unsupervised" %}⬡ Unsupervised Learning
+            {% elif cat == "Deep Learning" %}⬡ Deep Learning
+            {% else %}⬡ {{ cat }}{% endif %}
+        </div>
+        <div class="algo-grid">
+            {% for algo in algos %}
+            <a href="/algorithms/{{ algo.id }}/" class="algo-card">
+                <div class="algo-top">
+                    <span class="algo-icon">{{ algo.icon }}</span>
+                    <span class="algo-complexity">{{ algo.complexity }}</span>
+                </div>
+                <div class="algo-name">{{ algo.name }}</div>
+                <div class="algo-tagline">{{ algo.tagline }}</div>
+                <div class="algo-desc">{{ algo.description|truncatechars:140 }}</div>
+                <div class="uses">
+                    {% for uc in algo.use_cases %}<span class="use-tag">{{ uc }}</span>{% endfor %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

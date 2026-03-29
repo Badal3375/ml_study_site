@@ -1,0 +1,83 @@
+{% extends "mlsite/base.html" %}
+{% block title %}{{ metric.name }} — ML Study Hub{% endblock %}
+{% block extra_css %}
+<style>
+.breadcrumb { padding: 1.5rem 2rem 0; max-width: 1280px; margin: 0 auto; font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); }
+.breadcrumb a { color: var(--text-dim); text-decoration: none; } .breadcrumb a:hover { color: var(--accent); }
+.detail-layout { max-width: 1280px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 300px; gap: 2rem; }
+@media (max-width: 900px) { .detail-layout { grid-template-columns: 1fr; } }
+.detail-hero { margin-bottom: 2rem; }
+.hero-icon-wrap { width: 72px; height: 72px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin-bottom: 1.25rem; }
+.detail-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.5rem; }
+.detail-desc { font-size: 0.97rem; color: var(--text-dim); line-height: 1.8; margin: 1.25rem 0; }
+.detail-section { margin-bottom: 2rem; }
+.detail-section h3 { font-size: 0.75rem; font-family: var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+.info-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
+.info-box h4 { font-size: 0.78rem; font-family: var(--mono); color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+.info-box p { font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; }
+.pitfall-box { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.2); border-radius: 10px; padding: 1.25rem; }
+.pitfall-box h4 { font-size: 0.78rem; font-family: var(--mono); color: #f59e0b; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+.pitfall-box p { font-size: 0.88rem; color: #c4953a; line-height: 1.6; }
+.example-box { background: rgba(0,229,255,0.04); border: 1px solid rgba(0,229,255,0.15); border-radius: 10px; padding: 1.25rem; }
+.example-box h4 { font-size: 0.78rem; font-family: var(--mono); color: var(--accent); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+.example-box p { font-size: 0.88rem; color: #5dc8d8; line-height: 1.6; font-family: var(--mono); }
+.sidebar-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+.sidebar-card h4 { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
+.metric-list-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.6rem; border-radius: 6px; text-decoration: none; color: var(--text-dim); font-size: 0.83rem; transition: all 0.15s; margin-bottom: 0.2rem; }
+.metric-list-item:hover, .metric-list-item.current { background: rgba(0,229,255,0.07); color: var(--accent); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/">Home</a> / <a href="/metrics/">Metrics</a> / {{ metric.name }}</div>
+<div class="detail-layout">
+    <div class="detail-main fade-up">
+        <div class="detail-hero">
+            <div class="hero-icon-wrap" style="background: {{ metric.color }}18; border: 2px solid {{ metric.color }}44;">{{ metric.icon }}</div>
+            <h1 class="detail-title">{{ metric.name }}</h1>
+            {% if metric.category == "Classification" %}<span class="tag tag-classification">{{ metric.category }}</span>
+            {% elif metric.category == "Regression" %}<span class="tag tag-regression">{{ metric.category }}</span>
+            {% elif metric.category == "Statistical" %}<span class="tag tag-statistical">{{ metric.category }}</span>{% endif %}
+            <p class="detail-desc">{{ metric.description }}</p>
+        </div>
+        <div class="detail-section">
+            <h3>Formula</h3>
+            <div class="formula-box" style="border-left-color: {{ metric.color }}; font-size: 1rem;">{{ metric.formula }}</div>
+        </div>
+        <div class="detail-section">
+            <h3>When to Use</h3>
+            <div class="info-box">
+                <h4>✓ Best Scenario</h4>
+                <p>{{ metric.when_to_use }}</p>
+            </div>
+        </div>
+        <div class="detail-section">
+            <h3>Common Pitfall</h3>
+            <div class="pitfall-box">
+                <h4>⚠ Watch Out</h4>
+                <p>{{ metric.pitfall }}</p>
+            </div>
+        </div>
+        <div class="detail-section">
+            <h3>Example</h3>
+            <div class="example-box">
+                <h4>→ Worked Example</h4>
+                <p>{{ metric.example }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar">
+        <div class="sidebar-card" style="border-top: 3px solid {{ metric.color }};">
+            <h4>Category</h4>
+            <p style="font-size:0.88rem; color: var(--text-dim);">{{ metric.category }} Metric</p>
+        </div>
+        <div class="sidebar-card">
+            <h4>All Metrics</h4>
+            {% for m in metrics %}
+            <a href="/metrics/{{ m.id }}/" class="metric-list-item {% if m.id == metric.id %}current{% endif %}">
+                <span>{{ m.icon }}</span> {{ m.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
