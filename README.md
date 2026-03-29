@@ -1,3 +1,12 @@
+Author :
+Badal Singh 
+
+
+Email_id == singh.badal3375@gmail.com
+
+
+
+
 # 🧠 ML Study Hub
 
 > A comprehensive Machine Learning study reference website built with **Django** — covering 12 algorithms and 10 evaluation metrics with detailed explanations, formulas, use cases, and pitfalls.
